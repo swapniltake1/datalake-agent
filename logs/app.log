@@ -4,3 +4,35 @@
 17:36:48 | WARNING | __main__ | Failed [Google AI Studio] -> gemma-4-26b-a4b-it (503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high deman)
 17:36:48 | INFO    | __main__ | Trying [Google AI Studio] -> gemini-3.5-flash-lite
 17:36:51 | INFO    | __main__ | Answered by [Google AI Studio] -> gemini-3.5-flash-lite
+15:37:47 | INFO    | __main__ | Building web search agent.
+15:37:47 | INFO    | Utils.llm_utils | Initializing agentic LLM fallback chain.
+15:37:48 | INFO    | Utils.llm_utils | Binding 1 tool(s) to each agent model.
+15:37:48 | INFO    | Utils.llm_utils | Agentic LLM fallback chain initialized with 7 model(s).
+15:37:48 | INFO    | __main__ | Web search agent initialized successfully.
+15:37:48 | INFO    | __main__ | Running web search agent | query=What is the latest news on AI?
+15:37:48 | INFO    | Utils.llm_utils | Trying model | provider=Google AI | model=gemma-4-31b-it
+15:37:49 | WARNING | Utils.llm_utils | Model failed | provider=Google AI | model=gemma-4-31b-it | error=503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}
+15:37:49 | INFO    | Utils.llm_utils | Trying model | provider=Google AI | model=gemma-4-26b-a4b-it
+15:38:11 | INFO    | Utils.llm_utils | Model completed | provider=Google AI | model=gemma-4-26b-a4b-it
+15:38:11 | INFO    | __main__ | Web search agent run completed.
+15:39:22 | INFO    | __main__ | Building web search agent.
+15:39:22 | INFO    | Utils.llm_utils | Initializing agentic LLM fallback chain.
+15:39:23 | INFO    | Utils.llm_utils | Binding 1 tool(s) to each agent model.
+15:39:23 | INFO    | Utils.llm_utils | Agentic LLM fallback chain initialized with 7 model(s).
+15:39:23 | INFO    | __main__ | Web search agent initialized successfully.
+15:39:23 | INFO    | __main__ | Running web search agent | query=What is the latest news on AI?
+15:39:23 | INFO    | Utils.llm_utils | Trying model | provider=Google AI | model=gemma-4-31b-it
+15:40:23 | INFO    | Utils.llm_utils | Model completed | provider=Google AI | model=gemma-4-31b-it
+15:40:23 | INFO    | __main__ | Web search agent run completed.
+16:28:28 | INFO    | Utils.llm_utils | Initializing agentic LLM fallback chain.
+16:28:29 | INFO    | Utils.llm_utils | Agentic LLM fallback chain initialized with 7 model(s).
+16:28:31 | INFO    | Utils.llm_utils | Trying model | provider=Google AI | model=gemma-4-31b-it
+16:28:31 | WARNING | Utils.llm_utils | Model failed | provider=Google AI | model=gemma-4-31b-it | error=503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}
+16:28:31 | INFO    | Utils.llm_utils | Trying model | provider=Google AI | model=gemma-4-26b-a4b-it
+16:28:35 | INFO    | Utils.llm_utils | Model completed | provider=Google AI | model=gemma-4-26b-a4b-it
+16:29:08 | INFO    | Utils.llm_utils | Initializing agentic LLM fallback chain.
+16:29:08 | INFO    | Utils.llm_utils | Agentic LLM fallback chain initialized with 7 model(s).
+16:29:09 | INFO    | Utils.llm_utils | Trying model | provider=Google AI | model=gemma-4-31b-it
+16:29:09 | WARNING | Utils.llm_utils | Model failed | provider=Google AI | model=gemma-4-31b-it | error=503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}
+16:29:09 | INFO    | Utils.llm_utils | Trying model | provider=Google AI | model=gemma-4-26b-a4b-it
+16:29:12 | INFO    | Utils.llm_utils | Model completed | provider=Google AI | model=gemma-4-26b-a4b-it

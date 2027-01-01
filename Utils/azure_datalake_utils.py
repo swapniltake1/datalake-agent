@@ -130,6 +130,14 @@ class AzureDataLakeUtils(DataLakeUtils):
         destination_path: str,
         overwrite: bool = False,
     ) -> None:
+        """Copy a file by streaming it from ADLS and uploading the destination.
+
+        DataLakeFileClient does not expose start_copy_from_url(). This
+        implementation uses the supported download/upload APIs and a
+        temporary file so large files are not held entirely in memory.
+        """
+        import tempfile
+
         source_client = self.filesystem_client.get_file_client(source_path)
         destination_client = self.filesystem_client.get_file_client(
             destination_path
@@ -137,38 +145,19 @@ class AzureDataLakeUtils(DataLakeUtils):
 
         if not source_client.exists():
             raise FileNotFoundError(source_path)
-        if destination_client.exists():
-            if not overwrite:
-                raise FileExistsError(destination_path)
-            destination_client.delete_file()
+        if destination_client.exists() and not overwrite:
+            raise FileExistsError(destination_path)
 
         self._ensure_parent_directory(destination_path)
-        copy_operation = destination_client.start_copy_from_url(source_client.url)
-        copy_id = copy_operation.get("copy_id")
 
-        # Server-side copies can be asynchronous. Wait for the final status.
-        deadline = time.monotonic() + 120
-        while True:
-            properties = destination_client.get_file_properties()
-            copy_props = properties.copy
-            status = copy_props.status if copy_props else None
-
-            if status == "success":
-                if copy_id and copy_props.id != copy_id:
-                    raise RuntimeError("Azure returned an unexpected copy operation ID.")
-                return
-            if status in {"failed", "aborted"}:
-                description = getattr(copy_props, "status_description", None)
-                raise RuntimeError(
-                    f"ADLS copy failed for {source_path!r}: "
-                    f"{status}. {description or ''}"
-                )
-            if time.monotonic() >= deadline:
-                raise TimeoutError(
-                    f"Timed out waiting for ADLS to copy {source_path!r} "
-                    f"to {destination_path!r}."
-                )
-            time.sleep(1)
+        with tempfile.TemporaryFile(mode="w+b") as temporary_file:
+            downloader = source_client.download_file()
+            downloader.readinto(temporary_file)
+            temporary_file.seek(0)
+            destination_client.upload_data(
+                temporary_file,
+                overwrite=overwrite or destination_client.exists(),
+            )
 
     def move_file(
         self,

@@ -6,7 +6,7 @@ from Utils.web_utils import fetch_web_content
 from Utils.llm_utils import pick_llm
 
 #--------------------------- Tools --------------------------
-
+ 
 @tool
 def search_tool(query: str) -> str:
     """
@@ -22,16 +22,24 @@ def search_tool(query: str) -> str:
 
     return fetch_web_content(query)
 
+
+Tools_list = [search_tool]
+
 #--------------------------- LLM --------------------------
 
 llmOBJ = pick_llm()
 
 llm_obj = llmOBJ.pick_agentic_llm()
 
-llm_bind = llm_obj.bind_tool(search_tool)
+llm_bind = llm_obj.bind_tool(Tools_list)
+
+
+
+
+#--------------------------- Main --------------------------
 
 if __name__ == "__main__":
     # Example usage of the search_tool function
-    query = "Python programming language"
-    result = search_tool.invoke(query)
+    query = "what is the latest news on AI?"
+    result = llm_bind.invoke(query)
     print(result)

@@ -154,9 +154,12 @@ class AzureDataLakeUtils(DataLakeUtils):
             downloader = source_client.download_file()
             downloader.readinto(temporary_file)
             temporary_file.seek(0)
+            # The destination was checked above. Set overwrite=True here so
+            # the SDK creates the new ADLS path before appending upload chunks.
+            # The explicit existence check preserves overwrite=False semantics.
             destination_client.upload_data(
                 temporary_file,
-                overwrite=overwrite or destination_client.exists(),
+                overwrite=True,
             )
 
     def move_file(

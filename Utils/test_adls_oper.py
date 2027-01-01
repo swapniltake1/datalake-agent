@@ -1,23 +1,46 @@
-
 import os
+import sys
 from pathlib import Path
 
 from dotenv import load_dotenv
 
-from .azure_datalake_utils import AzureDataLakeUtils
+# Add the project root to sys.path so this file works both as:
+#   uv run python -m Utils.test_adls_oper
+# and:
+#   uv run python Utils/test_adls_oper.py
+PROJECT_ROOT = Path(__file__).resolve().parents[1]
+if str(PROJECT_ROOT) not in sys.path:
+    sys.path.insert(0, str(PROJECT_ROOT))
 
-load_dotenv()
+from Utils.azure_datalake_utils import AzureDataLakeUtils
 
-# Initialize Azure Data Lake connection
+load_dotenv(PROJECT_ROOT / ".env")
+
+# Validate configuration before creating Azure SDK clients.
+required_env = (
+    "AZURE_STORAGE_ACCOUNT_NAME",
+    "AZURE_FILESYSTEM_NAME",
+    "AZURE_TENANT_ID",
+    "AZURE_CLIENT_ID",
+    "AZURE_CLIENT_SECRET",
+)
+missing_env = [name for name in required_env if not os.getenv(name)]
+if missing_env:
+    raise RuntimeError(
+        "Missing required environment variables in .env: "
+        + ", ".join(missing_env)
+    )
+
+# Initialize Azure Data Lake connection.
 adls = AzureDataLakeUtils(
-    account_name=os.getenv("AZURE_STORAGE_ACCOUNT_NAME"),
-    filesystem_name=os.getenv("AZURE_FILESYSTEM_NAME"),
-    tenant_id=os.getenv("AZURE_TENANT_ID"),
-    client_id=os.getenv("AZURE_CLIENT_ID"),
-    client_secret=os.getenv("AZURE_CLIENT_SECRET"),
+    account_name=os.environ["AZURE_STORAGE_ACCOUNT_NAME"],
+    filesystem_name=os.environ["AZURE_FILESYSTEM_NAME"],
+    tenant_id=os.environ["AZURE_TENANT_ID"],
+    client_id=os.environ["AZURE_CLIENT_ID"],
+    client_secret=os.environ["AZURE_CLIENT_SECRET"],
 )
 
-LOCAL_DIR = Path("test_data")
+LOCAL_DIR = PROJECT_ROOT / "test_data"
 LOCAL_DIR.mkdir(exist_ok=True)
 
 source_file = LOCAL_DIR / "sample.txt"
